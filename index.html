@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Media41</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #12002f;
+}
+
+/* CANVAS BACKGROUND */
+#bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+}
+
+/* SIDEBARS */
+.sidebar {
+    position: fixed;
+    top: 0;
+    width: 65px; /* collapsed by default */
+    height: 100vh;
+    background: black;
+    overflow-y: auto; /* allow scrolling */
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px;
+    z-index: 9999;
+    transition: width 0.25s ease;
+}
+.sidebar:hover {
+    width: 220px;
+}
+.sidebar-left { left: 0; }
+.sidebar-right { right: 0; }
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+    font-size: 18px;
+    white-space: nowrap;
+    border-bottom: 1px solid #333;
+    transition: 0.2s;
+    display: block;
+    flex-shrink: 0;
+}
+.sidebar a:hover {
+    background: #222;
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 10px white);
+}
+
+/* MAIN CONTENT */
+.content {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.title {
+    font-size: 70px;
+    font-weight: bold;
+    color: #e7c8ff;
+    text-shadow: 0 0 25px #b46dff;
+}
+
+/* BUTTON ROWS */
+.icon-buttons,
+.social-buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 25px;
+}
+
+/* BUTTON STYLES */
+.img-btn {
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: 0.2s;
+    background: none;
+}
+.img-btn:hover {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 10px white);
+}
+.icon-img, .social-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- LEFT SIDEBAR -->
+<div class="sidebar sidebar-left">
+    <a href="https://hianime.to/home" target="_blank">hianime</a>
+    <a href="https://touching.diddy.men/" target="_blank">Games</a>
+    <a href="https://sites.google.com/view/games18/home" target="_blank">my site</a>
+    <a href="https://s3.amazonaws.com/fernisbest/" target="_blank">fern</a>
+    <a href="https://76-games.bitbucket.io/" target="_blank">76</a>
+    <a href="https://ubg76.gitlab.io/game/drawmaster.html" target="_blank">gitlab</a>
+    <a href="https://games76.org/" target="_blank">org</a>
+    <a href="https://slope-slope.github.io/games/" target="_blank">GitHub</a>
+    <a href="https://unblocked-games.org/" target="_blank">UNB</a>
+    <a href="https://games-unblocked.bitbucket.io/" target="_blank">Bucket</a>
+    <a href="https://games-unblocked.org/" target="_blank">Real</a>
+    <a href="https://unblockedplay.com/" target="_blank">Play</a>
+    <a href="https://unblockedgamesgg.com/" target="_blank">GG</a>
+    <a href="https://lablockedgames.com/" target="_blank">LabelGames</a>
+    <a href="https://now.gg/games/unblocked.html" target="_blank">now.gg</a>
+    <a href="https://y8unblockedgames.com/" target="_blank">y8</a>
+    <a href="https://classroom-6x.io/home/" target="_blank">6x</a>
+</div>
+
+<!-- RIGHT SIDEBAR -->
+<div class="sidebar sidebar-right">
+    <a href="https://unblockedgames.im/76" target="_blank">76 2</a>
+    <a href="https://www.algebra.rest/" target="_blank">algebra</a>
+    <a href="https://www.unblocked-games77.com/" target="_blank">77</a>
+    <a href="https://unblocked.symbaloo.com/home/mix/13ePGjZ3VA" target="_blank">symbaloo</a>
+    <a href="#" onclick="openProxys()">proxys</a>
+    <a href="https://unblockedrush.com/" target="_blank">rush</a>
+    <a href="https://ucbg.github.io/" target="_blank">ucbg</a>
+    <a href="https://sites.google.com/site/unblockedgamesportal/" target="_blank">GamePortal</a>
+    <a href="https://ubg911.net/" target="_blank">ubg</a>
+    <a href="https://lupygames.com/" target="_blank">Lupy</a>
+    <a href="https://freezenova.github.io/index.html" target="_blank">FreezeNova</a>
+    <a href="https://www.unblockedgames911.net/" target="_blank">game91</a>
+    <a href="https://classroom15x.com/" target="_blank">15x</a>
+    <a href="https://tyroneunblockedgames.com/" target="_blank">Tyrone</a>
+    <a href="https://ubgfun.github.io/" target="_blank">fungames</a>
+    <a href="https://classroom6xgame.com/" target="_blank">Classroom6x</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+    <div class="title">Media41</div>
+
+    <div class="icon-buttons">
+        <button onclick="window.open('https://www.youtube.com/', '_blank')" class="img-btn">
+            <img src="/OIP (10).jpg" class="icon-img">
+        </button>
+        <button onclick="window.open('https://www.xbox.com/en-US/?msockid=2d9300184aa765bf0ec1166e4bb064b8', '_blank')" class="img-btn">
+            <img src="/Xbox-Emblem.png" class="icon-img">
+        </button>
+        <button onclick="window.open('https://discord.com/login?redirect_to=%2Fchannels%2F%40me', '_blank')" class="img-btn">
+            <img src="/1691730813discord-icon-png.png" class="icon-img">
+        </button>
+    </div>
+
+    <div class="social-buttons">
+        <button onclick="window.open('https://www.tiktok.com/', '_blank')" class="img-btn">
+            <img src="/OIP (8).jpg" alt="TikTok" class="social-img">
+        </button>
+        <button onclick="window.open('https://www.instagram.com/?flo=true', '_blank')" class="img-btn">
+            <img src="/instagram-logo-svg.png" alt="Instagram" class="social-img">
+        </button>
+        <button onclick="window.open('https://www.snapchat.com/', '_blank')" class="img-btn">
+            <img src="/OIP (9).jpg" alt="Snapchat" class="social-img">
+        </button>
+        <button onclick="window.open('https://www.roblox.com/charts?device=computer&country=all', '_blank')" class="img-btn">
+            <img src="/Roblox-Icon-Logo-2022-500x281.png" alt="Roblox" class="social-img">
+        </button>
+    </div>
+</div>
+
+<script>
+/* Canvas background animation */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+let w,h;
+function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;}
+window.addEventListener("resize",resize);resize();
+
+let mouse={x:null,y:null};
+window.addEventListener("mousemove",e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+
+let particles=[];
+for(let i=0;i<120;i++){
+    particles.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-0.5)*0.7,vy:(Math.random()-0.5)*0.7,size:Math.random()*2+1});
+}
+
+function drawParticles(){
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle="white";
+    particles.forEach(p=>{
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.x<0||p.x>w)p.vx*=-1;
+        if(p.y<0||p.y>h)p.vy*=-1;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fill();
+    });
+    drawLines();
+    requestAnimationFrame(drawParticles);
+}
+
+function drawLines(){
+    particles.forEach(p=>{
+        let dx=p.x-mouse.x,dy=p.y-mouse.y,dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<150){
+            ctx.beginPath();
+            ctx.strokeStyle="rgba(255,255,255,"+(1-dist/150)+")";
+            ctx.lineWidth=1;
+            ctx.moveTo(p.x,p.y);
+            ctx.lineTo(mouse.x,mouse.y);
+            ctx.stroke();
+        }
+    });
+}
+drawParticles();
+
+function openProxys(){
+    const w = window.open("","_blank");
+    w.document.write(`<html><head><meta charset="UTF-8"><title>Proxys</title>
+    <style>body{margin:0;padding:0;background:#12002f;color:white;font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;}
+    a{color:white;text-decoration:none;margin:10px;padding:10px 20px;background:black;border-radius:5px;}
+    a:hover{background:#222;transform:scale(1.1);filter:drop-shadow(0 0 10px white);}
+    .top-right{position:fixed;top:10px;right:10px;}
+    </style></head>
+    <body><div class="top-right"><a href="javascript:window.close()">Back</a></div>
+    <a href="https://truffled.lol/index.html" target="_blank">Truffled</a>
+    <a href="https://cfisd.mathforkids.buzz/" target="_blank">Math for Kids</a>
+    </body></html>`);
+}
+</script>
+
+</body>
+</html>
